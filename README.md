@@ -44,4 +44,4 @@ No dependencies and no build step. The engine (`src/engine.js`) has no DOM code,
 
 ## AI use
 
-I used an AI coding assistant to help write the code and tests. I chose the problem, the model and its limits, and I reviewed and ran the result. The phase list comes from my own timeline.
+I used an AI coding assistant to help verify the code and tests. I chose the problem, the model and its limits, and I reviewed and ran the result. The phase list comes from my own timeline.
