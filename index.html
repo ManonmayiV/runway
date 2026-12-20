@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runway: calendar time is not working time</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Runway</h1>
+  <p class="tag">A Gantt chart counts months. You get hours. Runway turns one into the other and shows how likely you are to finish when you said you would.</p>
+</header>
+<main>
+  <section id="verdict" aria-live="polite"></section>
+
+  <section>
+    <h2>Timeline</h2>
+    <p class="note">Bars show the likely-case schedule at your real capacity. Tick marks on each bar show where the Gantt chart would have ended that phase. Lines mark the 50th, 80th and 95th percentile finish from 5,000 simulated runs.</p>
+    <div id="gantt" class="chart"></div>
+    <div id="hist" class="chart"></div>
+  </section>
+
+  <section>
+    <h2>Phases</h2>
+    <p class="note">Months are what your Gantt chart says. Low and high are multipliers on that estimate (0.9 and 2.0 means "could be 10% faster, could take twice as long"). Done is the share of the phase already finished.</p>
+    <div class="row">
+      <label>Template <select id="template"></select></label>
+      <button id="addPhase" type="button">Add phase</button>
+      <button id="export" type="button">Export JSON</button>
+      <label class="file">Import JSON <input id="import" type="file" accept="application/json"></label>
+    </div>
+    <table id="phases"><thead><tr><th>#</th><th>Phase</th><th>Months</th><th>Low ×</th><th>High ×</th><th>Done %</th><th></th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section>
+    <h2>Your real capacity</h2>
+    <div class="grid" id="settings"></div>
+    <h3>Weeks you will be away or short on time</h3>
+    <p class="note">Holidays, work crunch, travel. Hours per week during the range can be 0 or a reduced number.</p>
+    <div id="blackouts"></div>
+    <button id="addBlackout" type="button">Add a range</button>
+  </section>
+
+  <section>
+    <h2>If one phase slips</h2>
+    <div class="row">
+      <label>Phase <select id="slipPhase"></select></label>
+      <label>Extra weeks of work at planned pace <input id="slipWeeks" type="number" min="0" step="1" value="4"></label>
+    </div>
+    <table id="cascade"><thead><tr><th>Phase</th><th>Moves later by</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<footer>
+  <p>Runway runs entirely in your browser. Nothing is uploaded. Plans are saved in this browser's local storage.</p>
+  <p>The default phases and durations come from the author's own doctoral timeline. The low and high multipliers are illustrative assumptions, not measured data: replace them with your own.</p>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
