@@ -3,7 +3,7 @@
 // replace them with your own.
 export const DISSERTATION = {
   label: 'Doctoral dissertation (13 phases)',
-  settings: { start: '2026-08-24', asOf: '2026-08-24', plannedHoursPerWeek: 10, hoursPerWeek: 10, decayPerMonth: 0.005, floor: 0.8, deadline: '2029-01-31', blackouts: [
+  settings: { start: '2026-08-24', asOf: '2026-08-24', plannedHoursPerWeek: 10, hoursPerWeek: 10, decayPerMonth: 0.005, floor: 0.8, deadline: '2029-05-31', blackouts: [
     { from: '2026-12-21', to: '2027-01-03', hoursPerWeek: 0 },
     { from: '2027-07-05', to: '2027-07-18', hoursPerWeek: 0 },
   ] },
